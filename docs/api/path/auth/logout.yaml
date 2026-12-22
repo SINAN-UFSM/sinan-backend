@@ -1,22 +1,20 @@
 post:
   summary: Logout do usuário.
-  description: Invalida o token do usuário autenticado no cabeçalho Authorization.
+  description: Invalida o token de atualização (refresh token) enviado no corpo da requisição.
   tags:
     - Autenticação
   operationId: logoutUsuario
+  security: []
   requestBody:
     $ref: "../components/auth.yaml#/LogoutRequest"
 
   responses:
-    # --- SUCCESS WITHOUT CONTENT RESPONSE ---
-    "204":
+    # --- SUCCESS RESPONSE ---
+    "200":
       $ref: "../components/auth.yaml#/LogoutResponse"
     # --- BAD REQUEST ERROR RESPONSE ---
     "400":
       $ref: "../components/errors.yaml#/responses/400"
-    # --- UNAUTHORIZED ERROR RESPONSE ---
-    "401":
-      $ref: "../components/errors.yaml#/responses/401"
     # --- SERVER ERROR RESPONSE ---
     "500":
       $ref: "../components/errors.yaml#/responses/500"

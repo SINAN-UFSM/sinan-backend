@@ -1,0 +1,24 @@
+post:
+  summary: Renovação do token de acesso.
+  description: >
+    Troca um token de atualização válido por um novo par de tokens. Cada token de
+    atualização só pode ser usado uma vez.
+  tags:
+    - Autenticação
+  operationId: renovarToken
+  security: []
+  requestBody:
+    $ref: "../components/auth.yaml#/RefreshRequest"
+  responses:
+    # --- SUCCESS RESPONSE ---
+    "200":
+      $ref: "../components/auth.yaml#/RefreshResponse"
+    # --- BAD REQUEST ERROR RESPONSE ---
+    "400":
+      $ref: "../components/errors.yaml#/responses/400"
+    # --- UNAUTHORIZED ERROR RESPONSE ---
+    "401":
+      $ref: "../components/errors.yaml#/responses/401"
+    # --- SERVER ERROR RESPONSE ---
+    "500":
+      $ref: "../components/errors.yaml#/responses/500"

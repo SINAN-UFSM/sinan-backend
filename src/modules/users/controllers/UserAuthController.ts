@@ -3,6 +3,8 @@ import type {
     UserAuthServicePort,
     LoginResponseDTO,
 } from '#modules/users/ports/UserAuthServicePort';
+import type { UserResponseDTO } from '#modules/users/ports/UserCrudServicePort';
+import { UnauthorizedError } from '#shared/errors/HttpErrors';
 
 import {
     loginSchema,
@@ -49,6 +51,21 @@ class UserAuthController {
             const response: LoginResponseDTO = await this.userAuthService.refresh(refresh);
 
             res.status(200).json(response);
+            return;
+        } catch (error: unknown) {
+            next(error);
+        }
+    }
+
+    async me(req: Request, res: Response, next: NextFunction): Promise<void> {
+        try {
+            if (!req.user) {
+                throw new UnauthorizedError('User is not authenticated');
+            }
+
+            const user: UserResponseDTO = await this.userAuthService.getAuthenticatedUser(req.user.id);
+
+            res.status(200).json(user);
             return;
         } catch (error: unknown) {
             next(error);

@@ -33,23 +33,58 @@ LogoutRequest:
           refresh:
             type: string
             description: Token de atualização (refresh token) do usuário.
-            example: "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9..."
+            example: "9f86d081884c7d659a2feaa0c55ad015a3bf4f1b2b0b822cd15d6c15b0f00a08..."
+
+RefreshRequest:
+  required: true
+  content:
+    application/json:
+      schema:
+        type: object
+        required:
+          - refresh
+        properties:
+          refresh:
+            type: string
+            description: Token de atualização (refresh token) do usuário.
+            example: "9f86d081884c7d659a2feaa0c55ad015a3bf4f1b2b0b822cd15d6c15b0f00a08..."
 
 LoginResponse:
-  description: Autenticação bem-sucedida. Retorna um token de acesso.
+  description: Autenticação bem-sucedida. Retorna o token de acesso e o token de atualização.
+  content:
+    application/json:
+      schema:
+        $ref: "#/TokenPair"
+
+RefreshResponse:
+  description: Tokens renovados com sucesso. O token de atualização enviado deixa de ser válido.
+  content:
+    application/json:
+      schema:
+        $ref: "#/TokenPair"
+
+TokenPair:
+  type: object
+  required:
+    - token
+    - refreshToken
+  properties:
+    token:
+      type: string
+      description: Token de acesso JWT, válido por 15 minutos.
+      example: "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9..."
+    refreshToken:
+      type: string
+      description: Token de atualização (refresh token) opaco, válido por 7 dias.
+      example: "9f86d081884c7d659a2feaa0c55ad015a3bf4f1b2b0b822cd15d6c15b0f00a08..."
+
+LogoutResponse:
+  description: Logout realizado com sucesso.
   content:
     application/json:
       schema:
         type: object
         properties:
-          access:
+          message:
             type: string
-            description: Token de acesso JWT.
-            example: "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9..."
-          refresh:
-            type: string
-            description: Token de atualização (refresh token) do usuário.
-            example: "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9..."
-
-LogoutResponse:
-  description: Logout realizado com sucesso (sem conteúdo).
+            example: "Logged out successfully"
