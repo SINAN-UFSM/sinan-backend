@@ -2,7 +2,7 @@ post:
   summary: Autenticação de usuários no sistema SINAN.
   description: >
     Endpoint para autenticação de usuários no sistema SINAN. Recebe credenciais de
-    login e retorna um token de acesso válido para uso em chamadas subsequentes à API.
+    login e retorna um token de acesso, para uso em chamadas subsequentes à API, e um token de atualização.
   tags:
     - Autenticação
   operationId: loginUsuario

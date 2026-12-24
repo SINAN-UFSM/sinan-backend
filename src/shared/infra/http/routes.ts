@@ -25,6 +25,7 @@ const authController = makeUserAuthController();
 router.post('/api/v1/auth/login', authController.login.bind(authController));
 router.post('/api/v1/auth/logout', authController.logout.bind(authController));
 router.post('/api/v1/auth/refresh', authController.refresh.bind(authController));
+router.get('/api/v1/auth/me', verifyBearerToken, authController.me.bind(authController));
 
 const userController = makeUserCrudController();
 router.post('/api/v1/users', verifyBearerToken, requireAdmin, userController.createUser.bind(userController));

@@ -3,6 +3,7 @@ import crypto from 'crypto';
 
 import type { UserRepositoryPort } from '#modules/users/ports/UserRepositoryPort';
 import type { UserAuthServicePort, LoginRequestDTO, LoginResponseDTO } from '#modules/users/ports/UserAuthServicePort';
+import type { UserResponseDTO } from '#modules/users/ports/UserCrudServicePort';
 import type { RefreshTokenRepositoryPort } from '#modules/users/ports/RefreshTokenRepositoryPort';
 import type { PasswordHasherPort } from '#modules/users/ports/PasswordHasherPort';
 import { RefreshToken } from '#modules/users/entities/RefreshToken';
@@ -95,6 +96,21 @@ class UserAuthService implements UserAuthServicePort {
         return {
             token,
             refreshToken: newRefreshToken,
+        };
+    }
+
+    public async getAuthenticatedUser(userId: string): Promise<UserResponseDTO> {
+        const user = await this.userRepository.findById(userId);
+        if (!user) {
+            throw new UnauthorizedError('User not found');
+        }
+
+        return {
+            id: user.publicId as string,
+            name: user.name,
+            email: user.email.value,
+            role: user.role,
+            unitId: user.unitId
         };
     }
 }
