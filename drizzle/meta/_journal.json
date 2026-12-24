@@ -8,6 +8,13 @@
       "when": 1785365811754,
       "tag": "0000_curved_mad_thinker",
       "breakpoints": true
+    },
+    {
+      "idx": 1,
+      "version": "7",
+      "when": 1790344285000,
+      "tag": "0001_serial_internal_ids",
+      "breakpoints": true
     }
   ]
 }
